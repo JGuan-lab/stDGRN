@@ -69,7 +69,7 @@ For real datasets, configure `CONFIG` in `main.py` to use external TF decoupling
 
 ```text
 Parameters (in main.py CONFIG):
-input_path:                Path to the dataset directory (can also be overridden via env var DEEPRIG_INPUT)
+input_path:                Path to the dataset directory (can also be overridden via env var STDGRN_INPUT)
 output_path:               Output directory for predicted networks (default: ./Output)
 tf_list_path:              Path to external TF list (./TF_lists/mouse-tfs.csv or ./TF_lists/human-tfs.csv)
 tf_source_mode:            'external_only' for real datasets
@@ -98,10 +98,10 @@ seed:                      Random seed (default: 123)
 #   'gene_subset_mode': 'tf_outgoing'
 
 # Linux / macOS
-DEEPRIG_INPUT=./Datasets/Real/TFs+500/Non-Specific/Dataset1 python main.py
+STDGRN_INPUT=./Datasets/Real/TFs+500/Non-Specific/Dataset1 python main.py
 
 # Windows PowerShell
-$env:DEEPRIG_INPUT="./Datasets/Real/TFs+500/Non-Specific/Dataset1"; python main.py
+$env:STDGRN_INPUT="./Datasets/Real/TFs+500/Non-Specific/Dataset1"; python main.py
 ```
 
 ### 3.3 Output files and evaluation
@@ -161,10 +161,10 @@ For simulated datasets, regulator TFs are defined directly by the ground-truth s
 #   'gene_subset_mode': 'none'
 
 # Linux / macOS
-DEEPRIG_INPUT=./Datasets/Sim/TFs+500/cells500/SIM500_hESC python main.py
+STDGRN_INPUT=./Datasets/Sim/TFs+500/cells500/SIM500_hESC python main.py
 
 # Windows PowerShell
-$env:DEEPRIG_INPUT="./Datasets/Sim/TFs+500/cells500/SIM500_hESC"; python main.py
+$env:STDGRN_INPUT="./Datasets/Sim/TFs+500/cells500/SIM500_hESC"; python main.py
 ```
 
 ### 4.3 Output files and evaluation

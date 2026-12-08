@@ -25,22 +25,22 @@ tf.disable_v2_behavior()
 
 CONFIG = {
     # Paths
-    'input_path': os.environ.get('DEEPRIG_INPUT', './Datasets/Sim/TFs+500/cells500/SIM500_hESC'),
+    'input_path': os.environ.get('STDGRN_INPUT', './Datasets/Sim/TFs+500/cells500/SIM500_hESC'),
     'output_path': './Output',
 
     # Model
-    'model': 'DeepRIG_Directed_PU',
+    'model': 'stDGRN',
     'fusion_method': 'hierarchical',
 
     # Training
     'learning_rate': 0.001,
     'epochs': 600,
-    'hidden1': int(os.environ.get('DEEPRIG_HIDDEN1', 200)),
+    'hidden1': int(os.environ.get('STDGRN_HIDDEN1', 200)),
     'dim': 300,
     'dropout': 0.4,
-    'weight_decay': float(os.environ.get('DEEPRIG_WD', 1e-4)),
+    'weight_decay': float(os.environ.get('STDGRN_WD', 1e-4)),
     'early_stopping': 50,
-    'ratio': int(os.environ.get('DEEPRIG_RATIO', 8)),
+    'ratio': int(os.environ.get('STDGRN_RATIO', 8)),
 
     # Cross-validation
     'cv': 3,

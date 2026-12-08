@@ -67,7 +67,7 @@ def _l2_regularization(scope_name, weight_decay, exclude_keywords=('bias', 'temp
     return reg
 
 
-class DeepRIG_Directed_PU(Model):
+class stDGRN(Model):
     """Primary stDGRN model with directed decoding, PU loss, auxiliary decoders, and gate regularization."""
 
     def __init__(self, placeholders, input_dim, size_gene, latent_factor_num,
@@ -184,7 +184,7 @@ class DeepRIG_Directed_PU(Model):
             self.placeholders['negative_mask'])
 
 
-class DeepRIG_Directed(Model):
+class stDGRN_Directed(Model):
     """Directed dual-branch model without PU learning."""
 
     def __init__(self, placeholders, input_dim, size_gene, latent_factor_num,
@@ -240,7 +240,7 @@ class DeepRIG_Directed(Model):
             self.placeholders['negative_mask'])
 
 
-class DeepRIG(Model):
+class stDGRN_Symmetric(Model):
     """Symmetric-decoder baseline variant without PU learning."""
 
     def __init__(self, placeholders, input_dim, size_gene, latent_factor_num,
@@ -293,18 +293,18 @@ class DeepRIG(Model):
 
 
 _MODEL_REGISTRY = {
-    'DeepRIG': DeepRIG,
-    'DeepRIG_Directed': DeepRIG_Directed,
-    'DeepRIG_Directed_PU': DeepRIG_Directed_PU,
+    'stDGRN': stDGRN,
+    'stDGRN_Directed': stDGRN_Directed,
+    'stDGRN_Symmetric': stDGRN_Symmetric,
 }
 
 
 def get_model(model_name, placeholders, input_dim, size_gene, latent_factor_num,
               use_pu_learning=False, **kwargs):
     """Instantiate a registered stDGRN model variant."""
-    if use_pu_learning and model_name == 'DeepRIG_Directed':
+    if use_pu_learning and model_name == 'stDGRN_Directed':
         print("[INFO] Upgrading to PU-learning directed stDGRN model")
-        model_name = 'DeepRIG_Directed_PU'
+        model_name = 'stDGRN'
 
     if model_name not in _MODEL_REGISTRY:
         raise ValueError(f"Unknown model: {model_name}. Available: {list(_MODEL_REGISTRY)}")

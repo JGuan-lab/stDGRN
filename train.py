@@ -231,7 +231,7 @@ def train_improved(config, adj_expr, adj_sp, features, labels, AM,
         'sample_weights': tf.placeholder(tf.float32, shape=(None, 1)),
     }
 
-    model_type = config.get('model', 'DeepRIG_Directed_PU')
+    model_type = config.get('model', 'stDGRN')
     fusion = config.get('fusion_method', 'hierarchical')
 
     model = get_model(

@@ -12,7 +12,10 @@ stDGRN corresponds to the following paper:
 
 [Authors], stDGRN: Inferring Directed Gene Regulatory Networks from Spatial Transcriptomics via Positive–Unlabeled Learning of Expression and Spatial Associations, [Journal Name], [Year]. [DOI]
 
+
 ## 2. Dependencies
+
+Tested environment:
 
 ```text
 Python == 3.7.16
@@ -22,6 +25,12 @@ pandas == 1.3.0
 scipy == 1.7.0
 scikit-learn == 1.0
 zarr == 2.12.0   # optional, only required if loading Xenium cells.zarr coordinates
+```
+
+To install compatible dependencies via `pip`, please use:
+
+```bash
+pip install -r requirements.txt
 ```
 
 ## 3. Evaluate stDGRN on real spatial transcriptomic datasets
